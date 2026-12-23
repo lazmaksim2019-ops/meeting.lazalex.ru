@@ -1,0 +1,896 @@
+/* "Светлая типографика": cold white, huge Onest, cobalt, editorial grid.
+   No cards: the two sheets are separated by a heavy rule and thin lines,
+   tasks are numbered like a document. */
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font-onest), -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.shell {
+  --bg: #f7f8fa;
+  --ink: #0d1526;
+  --muted: #46536a;
+  --faint: #5b6a84;
+  --accent: #1f3fd1;
+  --accent-hover: #1730a8;
+  --accent-ink: #ffffff;
+  --field: #ffffff;
+  /* 3.48:1 against the page background, 3.70:1 against the white field,
+     so the input border meets the 3:1 non-text contrast norm. */
+  --field-border: #7486a3;
+  --chip-bg: #eef1f8;
+  --chip-border: #d7deec;
+  --line: #dde3ee;
+  --error-bg: #fdf0ee;
+  --error-border: #c2543a;
+  --error-ink: #8c2b18;
+  --skeleton: #e4e9f2;
+  --skeleton-shine: #f2f5fa;
+  --disabled-bg: #dbe2ef;
+  --disabled-ink: #33415c;
+  --radius: 8px;
+  --radius-sm: 6px;
+  min-height: 100dvh;
+  overflow: clip;
+  line-height: 1.55;
+  background: var(--bg);
+  color: var(--ink);
+}
+
+.page {
+  max-width: 1220px;
+  margin: 0 auto;
+  padding: 22px 32px 40px;
+}
+
+/* ---------- Topbar ---------- */
+
+.topbar {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0;
+}
+
+.logo-mark {
+  flex: none;
+  display: block;
+}
+
+.logo-tile {
+  fill: var(--accent);
+}
+
+.logo-bar {
+  fill: #ffffff;
+}
+
+.brand-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.2;
+}
+
+.brand-name {
+  font-weight: 800;
+  font-size: 18px;
+  letter-spacing: -0.01em;
+}
+
+.brand-sub {
+  font-size: 12.5px;
+  color: var(--muted);
+}
+
+/* ---------- Hero ----------
+   Title and lede side by side, steps as an editorial strip under both,
+   so neither column ends in a hole and the tool starts high. */
+
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 0.72fr);
+  gap: 18px 56px;
+  align-items: start;
+  margin: 30px 0 26px;
+}
+
+.hero h1 {
+  margin: 0;
+  font-size: clamp(40px, 4.9vw, 62px);
+  font-weight: 800;
+  line-height: 0.99;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+
+.h1-accent {
+  color: var(--accent);
+}
+
+.lede {
+  margin: 6px 0 0;
+  font-size: 17.5px;
+  font-weight: 500;
+  line-height: 1.5;
+  color: var(--ink);
+}
+
+.steps {
+  grid-column: 1 / -1;
+  list-style: none;
+  margin: 6px 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0 44px;
+}
+
+.steps li {
+  display: flex;
+  align-items: baseline;
+  gap: 16px;
+  border-top: 1px solid var(--line);
+  padding: 11px 2px 2px;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.step-no {
+  font-family: var(--font-mono), monospace;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--accent);
+}
+
+/* ---------- Workspace sheets ---------- */
+
+.workspace {
+  display: grid;
+  grid-template-columns: minmax(0, 1.04fr) minmax(0, 0.96fr);
+  align-items: stretch;
+}
+
+.sheet {
+  display: flex;
+  flex-direction: column;
+  padding: 24px 0 8px;
+  border-top: 2px solid var(--ink);
+}
+
+.input-sheet {
+  padding-right: 44px;
+}
+
+.result-sheet {
+  padding-left: 44px;
+  border-left: 1px solid var(--line);
+}
+
+.sheet-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 18px;
+}
+
+.sheet-head h2 {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  margin: 0;
+  font-size: 24px;
+  font-weight: 800;
+  letter-spacing: -0.015em;
+}
+
+.head-icon {
+  display: inline-flex;
+  color: var(--accent);
+}
+
+.sheet-no {
+  font-family: var(--font-mono), monospace;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--faint);
+  white-space: nowrap;
+}
+
+/* ---------- Input ---------- */
+
+textarea {
+  width: 100%;
+  /* Explicit height: the rows attribute would inflate the field to
+     about 400px. Flex-grow still stretches it when the result sheet
+     is taller, so both sheets end at the same line. */
+  flex: 1 1 auto;
+  height: 248px;
+  min-height: 248px;
+  resize: vertical;
+  padding: 16px 18px;
+  border: 1.5px solid var(--field-border);
+  border-radius: var(--radius-sm);
+  background: var(--field);
+  color: var(--ink);
+  font-family: inherit;
+  font-size: 16px;
+  line-height: 1.65;
+  transition: border-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+textarea::placeholder {
+  color: var(--faint);
+}
+
+textarea.invalid {
+  border-color: var(--error-border);
+  box-shadow: 0 0 0 3px var(--error-bg);
+}
+
+textarea:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(31, 63, 209, 0.18);
+}
+
+.hint {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+  margin: 10px 2px 0;
+  font-size: 13px;
+  color: var(--faint);
+}
+
+.counter {
+  font-family: var(--font-mono), monospace;
+  font-size: 12.5px;
+}
+
+.actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 16px;
+}
+
+.actions .primary-action {
+  flex: 1.15;
+  min-width: 0;
+}
+
+/* ---------- Buttons ---------- */
+
+button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  font-family: inherit;
+  font-size: 15.5px;
+  font-weight: 700;
+  line-height: 1.2;
+  padding: 14px 16px;
+  border-radius: var(--radius-sm);
+  border: 1px solid transparent;
+  cursor: pointer;
+  white-space: nowrap;
+  transition:
+    background-color 0.18s ease,
+    border-color 0.18s ease,
+    color 0.18s ease,
+    transform 0.14s cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+button:active:not(:disabled):not([aria-disabled="true"]) {
+  transform: scale(0.98);
+}
+
+/* Disabled states use explicit colors, never opacity, so the label
+   (for example "Составляем…") stays readable while it reports status. */
+button:disabled,
+button[aria-disabled="true"] {
+  cursor: not-allowed;
+  background: var(--disabled-bg);
+  border-color: transparent;
+  color: var(--disabled-ink);
+  box-shadow: none;
+}
+
+.primary {
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+
+.ghost {
+  background: transparent;
+  border-color: var(--field-border);
+  color: var(--ink);
+}
+
+.ghost:disabled {
+  background: var(--chip-bg);
+  border-color: var(--chip-border);
+  color: var(--faint);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .primary:hover:not(:disabled):not([aria-disabled="true"]) {
+    background: var(--accent-hover);
+  }
+
+  .ghost:hover:not(:disabled):not([aria-disabled="true"]) {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+}
+
+:focus-visible {
+  outline: 2.5px solid var(--accent);
+  outline-offset: 3px;
+}
+
+textarea:focus-visible {
+  outline-offset: 0;
+}
+
+/* ---------- Result states ---------- */
+
+.result-body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.result-body > div {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Empty state */
+
+.placeholder {
+  align-items: flex-start;
+  padding-top: 6px;
+}
+
+.placeholder-wave {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  height: 44px;
+  margin-bottom: 20px;
+}
+
+.placeholder-wave span {
+  width: 4px;
+  background: var(--accent);
+  opacity: 0.85;
+}
+
+.placeholder-wave span:nth-child(1) { height: 14px; }
+.placeholder-wave span:nth-child(2) { height: 26px; }
+.placeholder-wave span:nth-child(3) { height: 40px; }
+.placeholder-wave span:nth-child(4) { height: 22px; }
+.placeholder-wave span:nth-child(5) { height: 34px; }
+.placeholder-wave span:nth-child(6) { height: 18px; }
+.placeholder-wave span:nth-child(7) { height: 10px; }
+
+.placeholder-title {
+  margin: 0;
+  font-size: 27px;
+  font-weight: 800;
+  letter-spacing: -0.015em;
+}
+
+.ghost-lines {
+  width: 100%;
+  margin-top: 30px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.ghost-lines span {
+  display: block;
+  height: 12px;
+  border-radius: 99px;
+  background: var(--skeleton);
+}
+
+.ghost-lines .short { width: 52%; }
+.ghost-lines .mid { width: 74%; }
+
+/* Loading state */
+
+.loading {
+  align-items: flex-start;
+  padding-top: 4px;
+}
+
+.loading-wave {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  height: 52px;
+  margin-bottom: 18px;
+}
+
+.loading-wave span {
+  width: 4px;
+  height: var(--h);
+  background: var(--accent);
+  transform-origin: center;
+  animation: wave-pulse 1.15s ease-in-out infinite;
+  animation-delay: var(--d);
+}
+
+@keyframes wave-pulse {
+  0%,
+  100% {
+    transform: scaleY(0.55);
+    opacity: 0.55;
+  }
+  50% {
+    transform: scaleY(1);
+    opacity: 1;
+  }
+}
+
+.loading-title {
+  margin: 0 0 6px;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.loading-note {
+  margin: 0;
+  color: var(--muted);
+  font-size: 14.5px;
+}
+
+.skeleton {
+  width: 100%;
+  margin-top: 30px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.skeleton span {
+  position: relative;
+  display: block;
+  height: 13px;
+  border-radius: 99px;
+  background: var(--skeleton);
+  overflow: hidden;
+}
+
+.skeleton span::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, transparent, var(--skeleton-shine), transparent);
+  transform: translateX(-100%);
+  animation: shimmer 1.5s cubic-bezier(0.23, 1, 0.32, 1) infinite;
+}
+
+.skeleton .short { width: 55%; }
+.skeleton .task-row { height: 52px; border-radius: var(--radius-sm); }
+
+@keyframes shimmer {
+  to {
+    transform: translateX(100%);
+  }
+}
+
+/* Error state */
+
+.error-box {
+  padding: 24px;
+  border: 1px solid var(--error-border);
+  border-radius: var(--radius-sm);
+  background: var(--error-bg);
+  color: var(--error-ink);
+}
+
+.error-title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 8px;
+  font-size: 18px;
+  font-weight: 800;
+  color: var(--ink);
+}
+
+.error-icon {
+  display: inline-flex;
+  color: var(--error-ink);
+}
+
+.error-box p {
+  margin: 0 0 18px;
+}
+
+/* Result */
+
+.result h3 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 2px 0 14px;
+  font-family: var(--font-mono), monospace;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.result h3:not(:first-child) {
+  margin-top: 30px;
+}
+
+.tasks-count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 22px;
+  height: 22px;
+  padding: 0 6px;
+  border-radius: 99px;
+  background: var(--accent);
+  color: var(--accent-ink);
+  font-size: 12px;
+  letter-spacing: 0;
+}
+
+.summary {
+  margin: 0;
+  font-size: 22px;
+  font-weight: 500;
+  line-height: 1.5;
+  letter-spacing: -0.01em;
+}
+
+.no-tasks {
+  margin: 0;
+  color: var(--muted);
+  font-size: 16px;
+}
+
+.tasks {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.tasks li {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 18px 2px;
+  border-bottom: 1px solid var(--line);
+}
+
+.tasks li:last-child {
+  border-bottom: none;
+}
+
+.task-no {
+  font-family: var(--font-mono), monospace;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--accent);
+  padding-top: 5px;
+  min-width: 30px;
+}
+
+.task-main {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+
+.task-title {
+  font-size: 19px;
+  font-weight: 700;
+  line-height: 1.4;
+  letter-spacing: -0.01em;
+}
+
+.task-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 4px 12px 4px 5px;
+  border-radius: 999px;
+  border: 1px solid var(--chip-border);
+  background: var(--chip-bg);
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.chip-deadline {
+  padding-left: 11px;
+  color: var(--muted);
+}
+
+.chip-deadline svg {
+  color: var(--accent);
+  flex: none;
+}
+
+.chip-initial {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--accent);
+  color: var(--accent-ink);
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.result .copy {
+  margin-top: auto;
+  align-self: flex-start;
+}
+
+.result .tasks,
+.result .no-tasks {
+  margin-bottom: 26px;
+}
+
+.copy-failed {
+  margin: 12px 0 0;
+  color: var(--error-ink);
+  font-weight: 600;
+}
+
+/* Result entrance: soft rise with a small stagger. */
+
+.result > *,
+.tasks li {
+  animation: rise 0.55s cubic-bezier(0.23, 1, 0.32, 1) both;
+}
+
+.result > :nth-child(2) { animation-delay: 50ms; }
+.result > :nth-child(3) { animation-delay: 100ms; }
+.result > :nth-child(4) { animation-delay: 150ms; }
+.result > :nth-child(5) { animation-delay: 200ms; }
+.tasks li:nth-child(1) { animation-delay: 160ms; }
+.tasks li:nth-child(2) { animation-delay: 210ms; }
+.tasks li:nth-child(3) { animation-delay: 260ms; }
+.tasks li:nth-child(4) { animation-delay: 310ms; }
+.tasks li:nth-child(5) { animation-delay: 360ms; }
+.tasks li:nth-child(6) { animation-delay: 410ms; }
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ---------- Footer ---------- */
+
+.colophon {
+  margin-top: 32px;
+  padding-top: 16px;
+  border-top: 2px solid var(--ink);
+  color: var(--faint);
+  font-size: 13.5px;
+}
+
+.colophon p {
+  margin: 0;
+  max-width: 720px;
+}
+
+/* ---------- Responsive ---------- */
+
+@media (max-width: 940px) {
+  .page {
+    padding: 20px 20px 36px;
+  }
+
+  .hero {
+    grid-template-columns: 1fr;
+    gap: 14px;
+    margin: 26px 0 22px;
+  }
+
+  .hero h1 {
+    font-size: clamp(38px, 7.4vw, 54px);
+  }
+
+  .lede {
+    margin-top: 0;
+    max-width: 560px;
+  }
+
+  .steps {
+    gap: 0 28px;
+  }
+
+  .workspace {
+    grid-template-columns: 1fr;
+    gap: 34px;
+  }
+
+  .input-sheet {
+    padding-right: 0;
+  }
+
+  .result-sheet {
+    padding-left: 0;
+    border-left: none;
+  }
+
+  textarea {
+    height: 210px;
+    min-height: 210px;
+  }
+}
+
+@media (max-width: 560px) {
+  .page {
+    padding: 16px 16px 32px;
+  }
+
+  .brand-sub {
+    display: none;
+  }
+
+  .logo-mark {
+    width: 34px;
+    height: 34px;
+  }
+
+  .hero {
+    gap: 10px;
+    margin: 20px 0 18px;
+  }
+
+  /* vw-based clamp: the long word "закончилась." fits even at 320px. */
+  .hero h1 {
+    font-size: clamp(30px, 11vw, 44px);
+    line-height: 1.02;
+  }
+
+  .lede {
+    font-size: 15.5px;
+    line-height: 1.45;
+  }
+
+  /* Steps are hidden on phones: the lede already says it, and the
+     field plus button belong in the first screen. */
+  .steps {
+    display: none;
+  }
+
+  .sheet {
+    padding-top: 20px;
+  }
+
+  .sheet-head {
+    margin-bottom: 14px;
+  }
+
+  .sheet-head h2 {
+    font-size: 21px;
+  }
+
+  textarea {
+    height: 176px;
+    min-height: 176px;
+  }
+
+  .actions .ghost {
+    flex: 1;
+    padding: 13px 10px;
+    font-size: 14.5px;
+  }
+
+  /* After the ghost rule and with higher specificity: in the result
+     state the primary action is also a ghost, and it must still take
+     the full row instead of squeezing into the button row. */
+  .actions button.primary-action {
+    flex: 1 1 100%;
+  }
+
+  .hint-note {
+    display: none;
+  }
+
+  .summary {
+    font-size: 20px;
+  }
+
+  .result .copy {
+    align-self: stretch;
+  }
+}
+
+/* ---------- Reduced motion: keep opacity, drop movement ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+  .loading-wave span,
+  .skeleton span::after {
+    animation: none;
+  }
+
+  .result > *,
+  .tasks li {
+    animation: fade-in 0.3s ease both;
+  }
+
+  button:active {
+    transform: none;
+  }
+
+  button,
+  textarea {
+    transition: background-color 0.2s ease, color 0.2s ease;
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
