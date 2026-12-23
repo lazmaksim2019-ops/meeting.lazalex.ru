@@ -1,8 +1,17 @@
 # Протокол встречи
 
 [![Живое демо](https://img.shields.io/badge/Живое_демо-meeting.lazalex.ru-2447e0?style=for-the-badge)](https://meeting.lazalex.ru)
-[![Тесты](https://img.shields.io/badge/тесты-20%2F20-1f8a4c?style=for-the-badge)](#проверки)
-[![Стек](https://img.shields.io/badge/TypeScript_·_React_19_·_Next.js_15-111827?style=for-the-badge)](#стек)
+
+[![TypeScript](https://img.shields.io/badge/TypeScript-3178c6?style=flat-square&logo=typescript&logoColor=white)](#стек)
+[![Next.js 15](https://img.shields.io/badge/Next.js_15-111827?style=flat-square&logo=nextdotjs&logoColor=white)](#стек)
+[![React 19](https://img.shields.io/badge/React_19-149eca?style=flat-square&logo=react&logoColor=white)](#стек)
+[![DeepSeek](https://img.shields.io/badge/DeepSeek_V4.1_Flash-4d6bfe?style=flat-square)](#стек)
+[![Node.js 20+](https://img.shields.io/badge/Node.js_20%2B-339933?style=flat-square&logo=nodedotjs&logoColor=white)](#как-запустить-локально)
+
+[![Тесты 20 из 20](https://img.shields.io/badge/тесты-20%2F20-1f8a4c?style=flat-square)](#проверки)
+[![Lint чисто](https://img.shields.io/badge/lint-чисто-1f8a4c?style=flat-square)](#проверки)
+[![Typecheck чисто](https://img.shields.io/badge/typecheck-чисто-1f8a4c?style=flat-square)](#проверки)
+[![Production build](https://img.shields.io/badge/production_build-собирается-1f8a4c?style=flat-square)](#проверки)
 
 **[Открыть живое демо: meeting.lazalex.ru](https://meeting.lazalex.ru)**
 
@@ -18,11 +27,9 @@ Fullstack. После встречи у команды остаётся расш
 попадает. Если задач на встрече не было, приложение прямо об этом сообщает,
 а не придумывает список.
 
-![Протокол встречи на десктопе](docs/desktop-result.png)
-
-<p align="center">
-  <img src="docs/mobile-result.png" alt="Протокол встречи на мобильном" width="320">
-</p>
+| Десктоп: текст встречи слева, готовый протокол справа | Мобильный: поле и кнопка в первом экране |
+| --- | --- |
+| ![Десктопная версия: слева расшифровка встречи, справа резюме и три задачи, пятница только у выпуска версии](docs/desktop-result.png) | <img src="docs/mobile-result.png" alt="Мобильная версия: заголовок, поле текста встречи, кнопка составления протокола и готовый результат ниже" width="300"> |
 
 ## Что умеет приложение
 
