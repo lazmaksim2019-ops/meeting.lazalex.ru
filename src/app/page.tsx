@@ -63,9 +63,7 @@ export default function HomePage() {
 
         <footer className="colophon">
           <p>
-            Резюме готовит языковая модель DeepSeek V4.1 Flash 1214 через
-            OrcaRouter, запасной маршрут AnyModel. Текст встречи обрабатывается на сервере и нигде не
-            сохраняется.
+            Текст встречи обрабатывается на сервере и нигде не сохраняется.
           </p>
         </footer>
       </main>
